@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kuis Homestay</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: #eef2ff;
+      color: #0f172a;
+    }
+
+    header {
+      background: #4f46e5;
+      color: white;
+      padding: 1rem;
+      text-align: center;
+      font-weight: bold;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+    }
+
+    main {
+      max-width: 900px;
+      margin: auto;
+      padding: 1.5rem;
+    }
+
+    section {
+      background: white;
+      padding: 1rem;
+      border-radius: 14px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    }
+
+    button {
+      background: #4f46e5;
+      color: white;
+      padding: 0.6rem 1.2rem;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      margin-top: 1rem;
+      font-size: 0.95rem;
+    }
+
+    button:hover {
+      background: #4338ca;
+    }
+
+    #quizResult {
+      margin-top: 1rem;
+      padding: 1rem;
+      border-radius: 12px;
+      display: none;
+      background: #e2e8f0;
+      font-weight: bold;
+    }
+
+    a {
+      color: #4f46e5;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .correct-answer {
+      margin-top: 5px;
+      padding: 8px;
+      background: #dcfce7;
+      color: #166534;
+      border-left: 5px solid #16a34a;
+      border-radius: 6px;
+      display: none;
+      font-size: 0.85rem;
+    }
+
+    .wrong {
+      background: #fee2e2 !important;
+    }
+
+    .question-block {
+      padding: 10px;
+      border-radius: 8px;
+      margin-bottom: 6px;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>🎯 Kuis Homestay</header>
+
+<main>
+<section>
+  <h2>Jawablah Pertanyaan Berikut</h2>
+
+  <form id="quizForm">
+    <div id="quizContainer"></div>
+    <button type="button" onclick="hitungQuiz()">Lihat Hasil</button>
+  </form>
+
+  <div id="quizResult"></div>
+  <br>
+  <a href="index.html">← Kembali ke Beranda</a>
+</section>
+</main>
+
+<script>
+const questions = [
+  { q: "Apa yang paling penting untuk kenyamanan menginap di homestay?",
+    options: ["Harga murah", "Kebersihan kamar & tempat tidur", "Dekorasi unik", "Banyak spot foto"],
+    correct: 1 },
+
+  { q: "Homestay yang baik sebaiknya...",
+    options: ["Tidak punya aturan", "Memberikan informasi check-in dan check-out yang jelas",
+              "Membiarkan tamu bebas berisik", "Menyimpan KTP tamu tanpa izin"],
+    correct: 1 },
+
+  { q: "Apa fungsi buku tamu di homestay?",
+    options: ["Menambah biaya", "Untuk dokumentasi dan keamanan", "Untuk pajak kendaraan", "Tidak ada fungsi"],
+    correct: 1 },
+
+  { q: "Kamar mandi dikatakan bersih jika...",
+    options: ["Lantai kering dan tidak berbau", "Banyak sabun bekas", "Air tergenang", "Closet berkerak"],
+    correct: 0 },
+
+  { q: "Fasilitas yang paling dicari tamu?",
+    options: ["Wi-Fi & AC", "Kolam renang olimpik", "Lapangan bola", "Studio musik"],
+    correct: 0 }
+];
+
+const quizContainer = document.getElementById("quizContainer");
+
+questions.forEach((item, index) => {
+  let html = `
+    <div class="question-block" id="qblock${index}">
+      <p><b>${index + 1}. ${item.q}</b></p>
+  `;
+  item.options.forEach((opt, i) => {
+    html += `
+      <label>
+        <input type="radio" name="q${index}" value="${i}">
+        ${opt}
+      </label><br>
+    `;
+  });
+  html += `
+      <div class="correct-answer" id="answer${index}">
+        ✔ Jawaban benar: <b>${item.options[item.correct]}</b>
+      </div>
+    </div><br>
+  `;
+  quizContainer.innerHTML += html;
+});
+
+function hitungQuiz() {
+  let score = 0;
+
+  questions.forEach((item, index) => {
+    const selected = document.querySelector('input[name="q' + index + '"]:checked');
+    const answerBox = document.getElementById("answer" + index);
+    const block = document.getElementById("qblock" + index);
+
+    if (selected) {
+      if (parseInt(selected.value) === item.correct) {
+        score++;
+      } else {
+        block.classList.add("wrong");
+        answerBox.style.display = "block";
+      }
+    } else {
+      block.classList.add("wrong");
+      answerBox.style.display = "block";
+    }
+  });
+
+  let percent = (score / questions.length) * 100;
+  let result =
+    percent >= 80 ? "🟢 Sangat Baik!" :
+    percent >= 60 ? "🟡 Cukup Baik" :
+    percent >= 40 ? "🟠 Kurang" :
+    "🔴 Sangat Kurang";
+
+  const box = document.getElementById("quizResult");
+  box.style.display = "block";
+  box.innerHTML = "Skor Anda: <b>" + percent.toFixed(0) + "%</b><br>" + result;
+}
+</script>
+
+</body>
+</html>

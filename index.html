@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Info Homestay Makassar</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background: #eef2ff;
+      color: #1e1b4b;
+    }
+
+    /* ================= HEADER ================= */
+    header {
+      background: #4f46e5;
+      color: white;
+      padding: 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+    header h1 {
+      margin: 0;
+      font-size: 1.4rem;
+      text-align: center;
+      letter-spacing: 1px;
+    }
+
+    nav {
+      text-align: center;
+      margin-top: 0.4rem;
+    }
+
+    nav a {
+      color: #e0e7ff;
+      text-decoration: none;
+      margin: 0 10px;
+      font-size: 0.9rem;
+      padding: 5px 12px;
+      border-radius: 8px;
+      transition: 0.2s;
+    }
+    nav a:hover {
+      background: rgba(255,255,255,0.2);
+    }
+
+    /* ================= CONTAINER ================= */
+    .container {
+      max-width: 1050px;
+      margin: auto;
+      padding: 1.4rem;
+    }
+
+    section {
+      background: white;
+      padding: 1.2rem;
+      border-radius: 20px;
+      margin-bottom: 1.8rem;
+      box-shadow: 0 10px 20px rgba(79,70,229,0.1);
+      border: 1px solid #e0e7ff;
+    }
+
+    h2 {
+      margin-top: 0;
+      border-left: 6px solid #4f46e5;
+      padding-left: 10px;
+      font-size: 1.3rem;
+    }
+
+    p.desc {
+      margin-top: -10px;
+      color: #475569;
+      font-size: 0.9rem;
+    }
+
+    /* ================= GRID CARD ================= */
+    .grid {
+      display: grid;
+      gap: 1rem;
+    }
+    .grid-3 {
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    }
+
+    .card {
+      background: #fafafa;
+      border-radius: 15px;
+      padding: 1rem;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+    .card h3 {
+      margin: 0 0 6px;
+      font-size: 1.05rem;
+      color: #312e81;
+    }
+    .card small {
+      color: #64748b;
+      font-size: 0.8rem;
+    }
+
+    /* ================= TABLE ================= */
+    .table-wrapper {
+      overflow-x: auto;
+      border-radius: 15px;
+      border: 1px solid #e2e8f0;
+      background: white;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    th {
+      background: #4f46e5;
+      color: white;
+      padding: 0.7rem;
+      font-size: 0.9rem;
+    }
+    td {
+      padding: 0.6rem;
+      border-bottom: 1px solid #e5e7eb;
+      font-size: 0.85rem;
+    }
+    tr:nth-child(even) {
+      background: #f8f9ff;
+    }
+
+    .status {
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 0.78rem;
+      font-weight: bold;
+    }
+    .good { background: #bbf7d0; color: #166534; }
+    .mid { background: #fef9c3; color: #854d0e; }
+    .bad { background: #fecaca; color: #b91c1c; }
+
+    /* ================= FORM ================= */
+    label {
+      display: block;
+      font-size: 0.9rem;
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+    input, select, textarea {
+      width: 100%;
+      border: 1px solid #cbd5e1;
+      padding: 0.5rem;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+      background: #f8fafc;
+    }
+    button {
+      background: #4f46e5;
+      color: white;
+      border: none;
+      padding: 0.6rem 1.2rem;
+      font-size: 0.9rem;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #4338ca;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1rem 0;
+      color: #64748b;
+      font-size: 0.85rem;
+      margin-top: 1rem;
+    }
+
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>🏠 Informasi Homestay Makassar</h1>
+  <nav>
+    <a href="#tentang">Tentang</a>
+    <a href="#fasilitas">Fasilitas</a>
+    <a href="#data">Data</a>
+    <a href="#rekom">Rekomendasi</a>
+    <a href="#form">Form</a>
+    <a href="quiz.html">Kuis</a>
+    <a href="bmi.html">BMI</a>
+  </nav>
+</header>
+
+<div class="container">
+
+  <!-- ================= TENTANG ================= -->
+  <section id="tentang">
+    <h2>Tentang Homestay</h2>
+    <p class="desc">
+      Website ini berisi informasi dua homestay di sekitar Pantai Losari dan Pantai Bosowa.
+      Kamu bisa mengganti seluruh nilai tabel dan fasilitas sesuai hasil observasi.
+    </p>
+
+    <div class="grid grid-3">
+      <div class="card">
+        <h3>Tujuan</h3>
+        <small>Untuk tugas pembuatan website</small>
+        <p>Memberikan gambaran homestay sederhana dalam bentuk website modern.</p>
+      </div>
+
+      <div class="card">
+        <h3>Lokasi Fokus</h3>
+        <small>Makassar</small>
+        <p>Homestay di dekat lokasi wisata Pantai Losari dan Pantai Bosowa.</p>
+      </div>
+
+      <div class="card">
+        <h3>Pengguna</h3>
+        <small>Mahasiswa / Tamu</small>
+        <p>Dapat digunakan sebagai referensi, tugas, atau contoh tampilan web.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FASILITAS ================= -->
+  <section id="fasilitas">
+    <h2>Aspek Penilaian Homestay</h2>
+    <p class="desc">Beberapa aspek dasar yang biasa dinilai pada homestay.</p>
+
+    <div class="grid grid-3">
+      <div class="card"><h3>Kamar</h3><p>Ukuran, kebersihan, kenyamanan tempat tidur.</p></div>
+      <div class="card"><h3>Kamar Mandi</h3><p>Shower, air bersih, kebersihan lantai.</p></div>
+      <div class="card"><h3>Kebersihan</h3><p>Kerapian area umum dan lorong.</p></div>
+      <div class="card"><h3>Fasilitas</h3><p>Wi-Fi, AC, TV, lemari, dapur.</p></div>
+      <div class="card"><h3>Pelayanan</h3><p>Keramahan pemilik homestay.</p></div>
+      <div class="card"><h3>Keamanan</h3><p>Kunci kamar, lingkungan sekitar aman.</p></div>
+    </div>
+  </section>
+
+  <!-- ================= DATA ================= -->
+  <section id="data">
+    <h2>Data Contoh Homestay</h2>
+    <p class="desc">Nilai tabel dapat kamu ubah sendiri.</p>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Homestay</th>
+            <th>Lokasi</th>
+            <th>Kamar</th>
+            <th>Kamar Mandi</th>
+            <th>Kebersihan</th>
+            <th>Fasilitas</th>
+            <th>Pelayanan</th>
+            <th>Skor</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Homestay Losari</td>
+            <td>Pantai Losari</td>
+            <td>Baik</td>
+            <td>Cukup</td>
+            <td>Baik</td>
+            <td>Baik</td>
+            <td>Baik</td>
+            <td>84</td>
+            <td><span class="status good">Baik</span></td>
+          </tr>
+          <tr>
+            <td>Homestay Bosowa</td>
+            <td>Pantai Bosowa</td>
+            <td>Cukup</td>
+            <td>Cukup</td>
+            <td>Cukup</td>
+            <td>Cukup</td>
+            <td>Cukup</td>
+            <td>72</td>
+            <td><span class="status mid">Sedang</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ================= REKOM ================= -->
+  <section id="rekom">
+    <h2>Rekomendasi</h2>
+
+    <div class="grid grid-3">
+      <div class="card">
+        <h3>Pemilik Homestay</h3>
+        <p>Perbaiki fasilitas, jaga kebersihan, dan berikan pembaruan berkala.</p>
+      </div>
+      <div class="card">
+        <h3>Tamu</h3>
+        <p>Gunakan fasilitas dengan baik, jaga kebersihan kamar, dan beri masukan sopan.</p>
+      </div>
+      <div class="card">
+        <h3>Lingkungan</h3>
+        <p>Pencahayaan malam hari, keamanan, serta kebersihan area luar.</p>
+      </div>
+    </div>
+  </section>
+
+  
+
+<footer>
+  © 2025 — Website Informasi Homestay Makassar
+</footer>
+
+</body>
+</html>
